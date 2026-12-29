@@ -28,7 +28,8 @@ export default function Event({ event }: EventProps) {
   const [isPending, startTransition] = useTransition();
 
   const [duration, setDuration] = useState(
-    (event.endedAt ? new Date(event.endedAt).getTime() : Date.now()) -
+    () =>
+      (event.endedAt ? new Date(event.endedAt).getTime() : Date.now()) -
       new Date(event.createdAt).getTime()
   );
 
