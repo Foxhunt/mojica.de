@@ -1,4 +1,3 @@
-import { kv } from "@vercel/kv";
 import { NextApiRequest, NextApiResponse } from "next";
 import { GoogleGenAI } from "@google/genai";
 
@@ -14,8 +13,6 @@ export default async function handler(
   res: NextApiResponse
 ) {
   const { input, messages } = req.body;
-
-  await kv.rpush("inputs", input);
 
   // Messages are already in Gemini format
   const history = messages;
