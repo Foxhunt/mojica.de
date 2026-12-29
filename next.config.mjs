@@ -9,9 +9,7 @@ const withBundleAnalyzer = bundleanalyzer({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   productionBrowserSourceMaps: true,
-  experimental: {
-    reactCompiler: false,
-  },
+  reactCompiler: false,
 };
 
 // Make sure you wrap your `nextConfig`

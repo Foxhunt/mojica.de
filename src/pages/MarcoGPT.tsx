@@ -38,7 +38,7 @@ export default function MarcoGPT() {
       },
       body: JSON.stringify({
         input,
-        messages: [...messages, userMessage],
+        messages,
       }),
     });
 
