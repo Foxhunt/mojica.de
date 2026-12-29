@@ -4,7 +4,10 @@ import { GoogleGenAI } from "@google/genai";
 
 const systemPrompt = process.env.SYSTEM_PROMPT!.replace(/\\n/g, "\n");
 
-const client = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY });
+const client = new GoogleGenAI({
+  apiKey: process.env.GOOGLE_API_KEY,
+  apiVersion: "v1beta",
+});
 
 export default async function handler(
   req: NextApiRequest,

@@ -1,13 +1,16 @@
 import { Container, Heading, Text } from "@chakra-ui/react";
-import { NextSeo } from "next-seo";
+import Head from "next/head";
 
 export default function WASD() {
   return (
     <Container>
-      <NextSeo
-        title="Zero (04.02.23)"
-        description="It is Friday 8pm in Germany, I just decided to start writing."
-      />
+      <Head>
+        <title>Zero (04.02.23)</title>
+        <meta
+          name="description"
+          content="It is Friday 8pm in Germany, I just decided to start writing."
+        />
+      </Head>
       <Heading my={3}>Zero (04.02.23)</Heading>
       <Text>
         It is Friday 8 pm in Germany, I just decided to start writing.
