@@ -12,7 +12,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "allowImportingTsExtensions": true,
     "incremental": true,
     "plugins": [
@@ -31,8 +31,9 @@
     "**/*.tsx",
     "next-env.d.ts",
     ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
     "next.config.ts",
-    "next.config.tmjs"
+    "next.config.mjs"
   ],
   "exclude": ["node_modules"]
 }
