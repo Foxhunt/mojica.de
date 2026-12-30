@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Scoped styles for /dot-grid so nothing leaks to /tracker or Pages Router routes */
+.dot-grid-root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  touch-action: none; /* Prevent browser pull-to-refresh and pinch zoom on canvas */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Custom subtle scrollbars for popovers and dock */
+.dot-grid-root * {
+  --scrollbar-thumb: rgba(148, 163, 184, 0.4);
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .dot-grid-root * {
+    scrollbar-width: auto;
+  }
+
+  .dot-grid-root *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .dot-grid-root *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  .dot-grid-root *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+/* Floating glass panel styling */
+.dot-grid-root .glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.dot-grid-root.dark-ui .glass-panel {
+  background: rgba(30, 41, 59, 0.92);
+  border: 1px solid rgba(71, 85, 105, 0.7);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  color: #f1f5f9;
+}
+
+/* Active tool button indicator */
+.dot-grid-root .tool-btn {
+  transition: all 0.15s ease;
+}
+
+.dot-grid-root .tool-btn:active {
+  transform: scale(0.94);
+}
+
+/* Color swatch ring */
+.dot-grid-root .swatch-active {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3b82f6;
+  transform: scale(1.1);
+}
+
+.dot-grid-root.dark-ui .swatch-active {
+  box-shadow: 0 0 0 2px #1e293b, 0 0 0 4px #60a5fa;
+}
+
+.dot-grid-root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.dot-grid-root canvas.cursor-grab {
+  cursor: grab;
+}
+
+.dot-grid-root canvas.cursor-grabbing {
+  cursor: grabbing;
+}
+
+/* Allow native mobile long-press "Save to Photos" menu on export preview */
+.dot-grid-root .saveable-img {
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+  touch-action: auto;
+}

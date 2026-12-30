@@ -14,6 +14,11 @@ export default function Work() {
             MarcoGPT
           </NextLink>
         </Link>
+        <Link asChild>
+          <NextLink href="/dot-grid" prefetch>
+            5mm Dot Grid Studio
+          </NextLink>
+        </Link>
         <ExternalLink href="https://bretagne.vercel.app/">
           Extra Muros 2022 Bretange
         </ExternalLink>
